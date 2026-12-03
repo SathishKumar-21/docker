@@ -25,10 +25,9 @@ jobs:
     env:
       IMAGE: ${{ vars.ACR_NAME }}.azurecr.io/flask-app
     steps:
-      - uses: actions/checkout@v7
-
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Azure login (OIDC, no secret)
-        uses: azure/login@v3
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
@@ -51,7 +50,7 @@ jobs:
     steps:
       - name: Mint 1-hour token for the kubernetes repo (GitHub App)
         id: app-token
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.CI_APP_CLIENT_ID }} # v3: app-id is deprecated
           private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
@@ -59,7 +58,7 @@ jobs:
           permission-contents: write # token can only write repo contents, nothing else
 
       - name: Checkout kubernetes repo
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ github.repository_owner }}/kubernetes
           token: ${{ steps.app-token.outputs.token }}
